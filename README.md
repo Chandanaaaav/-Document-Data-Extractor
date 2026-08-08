@@ -1,163 +1,593 @@
-# AgentKit — Data & Documents
+AgentKit — Data & Documents
 
-A single Streamlit app with three small agents:
+A single Streamlit application containing three AI agents for working with documents, structured data, and meeting transcripts.
 
-| Tab | Agent | What it does |
-|---|---|---|
-| 📄 | **Document Data Extractor** | Upload an invoice/receipt/PO (PDF, image, or .txt) → structured, validated JSON |
-| 📊 | **CSV / Data Q&A Agent** | Upload a CSV/Excel file → ask plain-English questions, answered by real pandas computation |
-| 📝 | **Meeting Notes → Action Items** | Paste/upload a transcript → summary + structured action items (owner, due date, priority) |
+Tab
 
-All three use the Google Gemini API (free tier) for language understanding, but every
-numeric or logical claim (validation checks, Q&A answers) is backed by
-deterministic code, not just model output — see `docs/VALIDATION_NOTES.md` and
-`docs/QA_SAMPLE.md` for details.
+Agent
 
----
+What it does
 
-## 1. Setup
+📄
 
-### Requirements
-- Python 3.9+
-- A [Gemini API key](https://aistudio.google.com/apikey) — free, no credit card required
+Document Data Extractor
 
-### Install
+Extracts structured data from invoices, receipts, and purchase orders into validated JSON
 
-```bash
-# from the project root
+📊
+
+CSV / Data Q&A Agent
+
+Answers natural-language questions about CSV/Excel data using actual pandas computation
+
+📝
+
+Meeting Notes → Action Items
+
+Converts meeting transcripts into summaries and structured action items
+
+The Document Data Extractor is the primary challenge submission. The CSV/Data Q&A and Meeting Notes agents are additional capabilities included in the same application.
+
+All three agents use the Google Gemini API for language understanding. Numerical calculations and document validation are performed using deterministic Python code wherever applicable to reduce hallucination.
+
+1. Features
+
+📄 Document Data Extractor
+
+Upload PDF, PNG, JPG, WEBP, or TXT documents
+
+Supports invoices, receipts, and purchase orders
+
+Extracts document IDs, dates, vendor/customer details, line items, quantities, prices, taxes, discounts, shipping, and totals
+
+Returns structured JSON
+
+Performs deterministic sanity checks
+
+Validates line-item calculations, totals, dates, and negative amounts
+
+📊 CSV / Data Q&A Agent
+
+Upload CSV or Excel files
+
+Understand dataset columns
+
+Ask questions in plain English
+
+Generate and execute pandas code for the requested calculation
+
+Display the calculated answer
+
+Show supporting data/table/figure
+
+Inspect the generated pandas code
+
+📝 Meeting Notes → Action Items
+
+Paste a meeting transcript or upload a TXT file
+
+Generate a concise summary
+
+Extract key decisions and open questions
+
+Extract action items
+
+Identify owner and due date when stated
+
+Assign priority
+
+Display structured action items and JSON output
+
+2. Technology Stack
+
+Python
+
+Streamlit
+
+Google Gemini API
+
+Pandas
+
+NumPy
+
+Pypdf
+
+Python-dotenv
+
+OpenPyXL
+
+Plotly
+
+3. Setup
+
+Requirements
+
+Python 3.9+
+
+Google Gemini API key
+
+Get a Gemini API key from:
+
+https://aistudio.google.com/apikey
+
+Install
+
+Clone the repository:
+
+git clone https://github.com/Chandanaaaav/-Document-Data-Extractor.git
+cd -Document-Data-Extractor
+
+Create a virtual environment.
+
+Windows
+
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+.venv\Scripts\activate
+
+macOS/Linux
+
+python3 -m venv .venv
+source .venv/bin/activate
+
+Install dependencies:
 
 pip install -r requirements.txt
-```
 
-### Configure your API key
+4. Configure Gemini API Key
 
-```bash
-cp .env.example .env
-# then edit .env and paste your key:
-# GEMINI_API_KEY=AIza...
-```
+Create a .env file in the project root:
 
-Get your free key at **https://aistudio.google.com/apikey** (sign in with a Google
-account, click "Create API key" — no credit card required).
+GEMINI_API_KEY=your_api_key_here
 
-The app reads `.env` automatically via `python-dotenv`. Alternatively, export the
-variable directly in your shell:
+Do not commit .env to GitHub.
 
-```bash
-export GEMINI_API_KEY=AIza...        # macOS/Linux
-setx GEMINI_API_KEY "AIza..."        # Windows
-```
+The project already includes .env in .gitignore.
 
-### Run
+For Streamlit Cloud deployment, add the key under App Settings → Secrets:
 
-```bash
+GEMINI_API_KEY = "your_api_key_here"
+
+5. Run the Application
+
 streamlit run app.py
-```
 
-This opens the app at `http://localhost:8501`.
+The application will open at:
 
----
+http://localhost:8501
 
-## 2. Project structure
+6. Project Structure
 
-```
-agentkit/
-├── app.py                          # Streamlit entry point (tabs + layout)
-├── modules/
-│   ├── llm_client.py                # Shared Gemini API wrapper (text + JSON modes)
-│   ├── document_extractor.py        # Tab 1 logic + UI
-│   ├── csv_qa.py                    # Tab 2 logic + UI
-│   └── meeting_notes.py             # Tab 3 logic + UI
-├── sample_data/
-│   ├── sample_invoice_layout_a.txt  # Itemized invoice layout
-│   ├── sample_receipt_layout_b.txt  # Compact retail receipt layout
-│   ├── sample_sales.csv             # Regional quarterly sales data
-│   └── sample_transcript.txt        # Sample product-planning meeting
-├── docs/
-│   ├── VALIDATION_NOTES.md          # Extraction validation logic + known failure cases
-│   └── QA_SAMPLE.md                 # 8-10 sample Q&A + how numbers are computed
+Document-Data-Extractor/
+│
+├── app.py
+├── README.md
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
-└── .streamlit/config.toml           # Theme
-```
+│
+├── modules/
+│   ├── __init__.py
+│   ├── llm_client.py
+│   ├── document_extractor.py
+│   ├── csv_qa.py
+│   └── meeting_notes.py
+│
+├── sample_data/
+│   ├── sample_sales.csv
+│   ├── sample_meeting_transcript.txt
+│   ├── sample_purchase_order.pdf
+│   ├── expected_invoice.json
+│   ├── csv_qa_questions.txt
+│   └── validation_notes.md
+│
+└── docs/
+    ├── VALIDATION_NOTES.md
+    └── QA_SAMPLE.md
 
----
+7. Document Data Extractor
 
-## 3. Using each tab
+The Document Data Extractor is the primary challenge agent.
 
-### 📄 Document Data Extractor
-1. Upload a PDF, image (PNG/JPG/WEBP), or `.txt` file — or try the bundled samples
-   in `sample_data/` (two different layouts: an itemized invoice and a compact
-   receipt).
-2. Click **Extract fields**. The agent returns structured JSON (vendor, dates,
-   line items, totals, etc.) plus a validation panel:
-   - Line items sum to subtotal
-   - Subtotal + tax + shipping − discount = total
-   - Dates parse correctly / due date ≥ document date
-   - No negative amounts
-3. Download the extracted JSON with the button below the results.
+Input
 
-### 📊 CSV / Data Q&A Agent
-1. Upload a CSV or Excel file, or use `sample_data/sample_sales.csv`.
-2. Type a question in plain English (e.g. *"Which region grew fastest last
-   quarter?"*).
-3. The agent generates a pandas snippet, **actually runs it** against your data,
-   and shows the computed answer plus the supporting table/figure. Expand "Show
-   generated pandas code" to audit exactly how the number was produced.
+Supported formats:
 
-### 📝 Meeting Notes → Action Items
-1. Paste transcript text or upload a `.txt` file, or use
-   `sample_data/sample_transcript.txt`.
-2. Click **Summarize & extract action items**. You get:
-   - A concise summary and key decisions
-   - Open questions raised but unresolved
-   - A structured action-item table (task, owner, due date, priority, source quote)
-3. Download the full structured JSON.
+PDF
 
----
+PNG
 
-## 4. Notes on model & cost
+JPG
 
-- Default model is set in `modules/llm_client.py` via `DEFAULT_MODEL` (currently
-  `gemini-2.5-flash`, on the free tier). Override with `GEMINI_MODEL` in `.env` if
-  you want to point at a different Gemini model.
-- Each action (extract / ask / summarize) is 1–2 API calls, all with
-  `temperature=0` for consistency.
-- JSON-mode calls (`call_llm_json`) strictly instruct the model to return only
-  JSON and will raise a clear error (shown in the UI) with the raw response
-  included if parsing ever fails — this is a good place to look first if something
-  seems off.
-- The free tier has rate limits (requests per minute/day, per Google Cloud
-  project). If you hit a rate-limit error, wait a minute and try again — this
-  is expected behavior on the free tier, not a bug.
+WEBP
 
----
+TXT
 
-## 5. Pushing to GitHub
+The extractor is designed for invoices, receipts, and purchase orders with different layouts.
 
-```bash
-cd agentkit
-git init
+Processing
+
+Upload Document
+       ↓
+Extract document content
+       ↓
+Gemini understands document structure
+       ↓
+Structured JSON extraction
+       ↓
+Deterministic validation
+       ↓
+Validated JSON output
+
+Validation
+
+The application checks:
+
+Line items against subtotal
+
+Subtotal + tax + shipping - discount against total
+
+Valid date formats
+
+Due date >= document date
+
+Negative monetary values
+
+Example Output
+
+{
+  "document_type": "invoice",
+  "invoice_id": "INV-2026-1042",
+  "invoice_date": "2026-08-08",
+  "due_date": "2026-08-22",
+  "vendor_name": "Technova Solutions",
+  "customer_name": "Acme Retail Pvt. Ltd.",
+  "currency": "INR",
+  "line_items": [
+    {
+      "description": "AI Analytics Dashboard",
+      "quantity": 1,
+      "unit_price": 45000.0,
+      "amount": 45000.0
+    },
+    {
+      "description": "Data Integration Service",
+      "quantity": 2,
+      "unit_price": 12500.0,
+      "amount": 25000.0
+    },
+    {
+      "description": "Cloud Deployment",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "amount": 10000.0
+    }
+  ],
+  "subtotal": 80000.0,
+  "tax": 14400.0,
+  "total": 94400.0
+}
+
+Validation:
+
+45,000 + 25,000 + 10,000 = 80,000
+18% GST on 80,000 = 14,400
+80,000 + 14,400 = 94,400
+
+8. Sample Documents
+
+Sample inputs are available in:
+
+sample_data/
+
+They include different document layouts such as:
+
+Invoice
+
+Receipt
+
+Purchase Order
+
+The repository also contains:
+
+expected_invoice.json
+
+which provides an expected structured output for comparison.
+
+9. CSV / Data Q&A Agent
+
+The CSV/Data Q&A agent answers questions by performing calculations against the uploaded dataset.
+
+Example dataset:
+
+sample_data/sample_sales.csv
+
+Example question:
+
+Which region had the highest sales in Q3?
+
+The workflow is:
+
+User Question
+      ↓
+Gemini interprets the question
+      ↓
+Generate pandas computation
+      ↓
+Execute computation on actual DataFrame
+      ↓
+Return calculated result
+      ↓
+Display supporting data
+
+The LLM is therefore not trusted to invent the numerical answer.
+
+Sample Questions
+
+The repository includes 8 sample questions in:
+
+sample_data/csv_qa_questions.txt
+
+Examples:
+
+Which region had the highest sales in Q3?
+
+What were total sales in Q2?
+
+Which region had the highest profit in Q3?
+
+What was West's sales growth from Q1 to Q3?
+
+What was the average sales across all records?
+
+What were total sales for North across Q1-Q3?
+
+Which quarter had the highest overall sales?
+
+Which region had the highest total profit across all quarters?
+
+10. Meeting Notes → Action Items
+
+The meeting agent accepts a transcript and produces:
+
+Summary
+
+Key decisions
+
+Open questions
+
+Action items
+
+Owner
+
+Due date
+
+Priority
+
+Structured JSON
+
+Example input:
+
+[10:00] Alice: Let's review the Q3 customer dashboard project.
+[10:02] Bob: I'll complete the backend API changes by September 5.
+[10:04] Priya: I'll update the dashboard UI and send the final design to Alice by September 8.
+[10:06] Alice: Rahul, please complete testing and report any issues by September 12.
+[10:07] Rahul: Yes, I'll complete the testing by September 12.
+[10:10] Alice: The final review will be on September 13 and the dashboard release is planned for September 15.
+
+Example output:
+
+Task
+
+Owner
+
+Due Date
+
+Priority
+
+Complete backend API changes
+
+Bob
+
+Sep 5
+
+High
+
+Update dashboard UI
+
+Priya
+
+Sep 8
+
+High
+
+Complete testing
+
+Rahul
+
+Sep 12
+
+High
+
+Final review
+
+Alice
+
+Sep 13
+
+Medium
+
+The agent does not invent missing owners or deadlines.
+
+11. Preventing Hallucinations
+
+Different strategies are used for each agent.
+
+Document Extraction
+
+Gemini performs semantic extraction, followed by deterministic validation.
+
+CSV Q&A
+
+Gemini interprets the question and generates pandas logic, but the numerical answer comes from executing the generated computation against the uploaded dataset.
+
+Meeting Notes
+
+Gemini performs summarization and information extraction. Owners and dates are extracted only when explicitly stated or clearly supported by the transcript.
+
+Overall architecture:
+
+Language Understanding
+        ↓
+      Gemini
+        ↓
+Deterministic Computation / Validation
+        ↓
+     Final Result
+
+12. Design Decisions
+
+Why Gemini?
+
+Gemini provides language understanding and structured JSON generation for document extraction, question interpretation, and meeting summarization.
+
+Why Streamlit?
+
+Streamlit provides a simple interface for demonstrating the complete workflow without requiring a separate frontend and backend application.
+
+Why Pandas?
+
+Pandas provides deterministic and auditable calculations for CSV/Excel questions.
+
+Why deterministic validation?
+
+LLMs can produce incorrect arithmetic even when the extracted fields are correct. Python-based validation makes numerical checks reproducible.
+
+Why JSON?
+
+JSON provides a consistent machine-readable format for extracted document information and action items.
+
+13. Tradeoffs
+
+Gemini was selected for language understanding and structured extraction.
+
+Streamlit was chosen to prioritize a working end-to-end application within the challenge time limit.
+
+LLMs handle language interpretation while Python handles numerical computation and validation.
+
+Generated pandas code provides flexibility for natural-language questions but complex statistical questions can be more failure-prone.
+
+The current document pipeline does not automatically rasterize every scanned PDF.
+
+The application prioritizes transparency and reproducibility over complex autonomous agent orchestration.
+
+14. Known Limitations
+
+Document Extractor
+
+Poor-quality scans can produce incorrect OCR or extraction.
+
+Unusual document layouts may require additional preprocessing.
+
+Missing fields cannot always be recovered reliably.
+
+Scanned/image-only PDFs may need to be uploaded as images.
+
+CSV/Data Q&A
+
+Complex statistical questions may require additional validation.
+
+Ambiguous questions can result in ambiguous computations.
+
+Generated pandas code depends on the complexity of the user's question.
+
+Meeting Notes
+
+Owners and dates are extracted only when stated or clearly supported.
+
+The agent does not invent missing deadlines or owners.
+
+Very long or poorly structured transcripts may require preprocessing.
+
+15. Future Improvements
+
+OCR support for scanned PDFs
+
+Improved table extraction
+
+More document layouts
+
+Confidence scoring
+
+Stronger pandas code validation
+
+Larger dataset support
+
+More advanced visualizations
+
+Persistent storage
+
+Automated test coverage
+
+User authentication
+
+More advanced RAG-based document processing
+
+16. Deployment
+
+The application can be deployed using Streamlit Community Cloud.
+
+Use:
+
+Repository:
+Chandanaaaav/-Document-Data-Extractor
+
+Main file:
+app.py
+
+Add the Gemini API key under the application's Secrets settings:
+
+GEMINI_API_KEY = "your_api_key_here"
+
+Never commit the real API key to GitHub.
+
+17. GitHub
+
+Repository:
+
+https://github.com/Chandanaaaav/-Document-Data-Extractor
+
+To push changes:
+
 git add .
-git commit -m "Initial commit: AgentKit (extractor, CSV Q&A, meeting notes)"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<your-repo>.git
-git push -u origin main
-```
+git commit -m "Update documentation and sample data"
+git push
 
-`.env` is already git-ignored so your API key won't be committed. Make sure
-whoever runs this next copies `.env.example` → `.env` and adds their own key.
+18. Challenge Deliverables
 
----
+The project provides:
 
-## 6. Known limitations (summary — see docs/ for detail)
+Working AI agent application
 
-- Scanned/image-only PDFs aren't auto-rasterized yet (asks the user to upload an
-  image instead).
-- CSV Q&A quality depends on the correctness of model-generated pandas code;
-  complex statistical questions are more failure-prone than aggregations/filters.
-- Meeting notes extraction only pulls owners/dates that are explicitly stated or
-  clearly implied in the transcript — it won't guess.
+Public GitHub repository
+
+README with setup and execution instructions
+
+Sample documents with varied layouts
+
+Structured JSON extraction
+
+Deterministic validation
+
+Sample CSV dataset
+
+Sample CSV questions
+
+Meeting transcript
+
+Structured meeting action items
+
+Validation and known-failure documentation
+
+Tradeoff and design notes
+
+The primary Document Data Extractor demonstrates an end-to-end workflow for converting messy business documents into structured JSON while applying deterministic validation to improve reliability.
