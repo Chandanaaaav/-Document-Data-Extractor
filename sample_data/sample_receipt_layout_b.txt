@@ -1,0 +1,20 @@
+        *** GREENLEAF CAFE ***
+        42 Market St, Austin TX
+        (512) 555-0199
+
+Receipt #7734          06/03/2026 09:41 AM
+Cashier: J.M.
+
+1 x Cold Brew (Large)             4.75
+2 x Blueberry Muffin               7.00
+1 x Avocado Toast                  8.50
+1 x Sparkling Water                3.25
+
+                        ------------
+Subtotal                         23.50
+Sales Tax (8.25%)                 1.94
+                        ------------
+TOTAL                            25.44
+
+Paid: VISA ****4821
+Thank you for visiting Greenleaf Cafe!

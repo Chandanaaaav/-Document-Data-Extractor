@@ -1,0 +1,33 @@
+NORTHWIND SUPPLY CO.
+1245 Harbor Ave, Suite 300
+Seattle, WA 98101
+
+INVOICE
+
+Invoice #: INV-2026-00587
+Invoice Date: 2026-06-12
+Due Date: 2026-07-12
+
+Bill To:
+Cascade Manufacturing Ltd.
+88 Industrial Way
+Portland, OR 97201
+
+--------------------------------------------------------------
+Description                      Qty     Unit Price     Amount
+--------------------------------------------------------------
+Steel brackets (12mm)             500        1.20        600.00
+Powder coating service            500        0.35        175.00
+Freight - LTL shipping              1       85.00         85.00
+Rush processing fee                 1       40.00         40.00
+--------------------------------------------------------------
+
+Subtotal:                                              900.00
+Tax (8.5%):                                             76.50
+Shipping:                                                0.00
+Discount:                                              -20.00
+--------------------------------------------------------------
+TOTAL DUE (USD):                                       956.50
+
+Payment terms: Net 30
+Notes: Please reference invoice number on remittance.

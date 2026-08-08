@@ -1,0 +1,39 @@
+Product Planning Sync — June 15, 2026, 10:00 AM
+Attendees: Priya (PM), Diego (Eng Lead), Sam (Design), Farah (Marketing)
+
+Priya: Thanks for joining. Main goal today is to lock the Q3 roadmap for the mobile app
+and figure out who owns what for the onboarding redesign.
+
+Diego: Sure. Quick update first — the payments API migration is basically done, we should
+be able to close that out this week. One open question though: do we sunset the old
+endpoint immediately or run both for a month?
+
+Priya: Let's keep both running for now, we can revisit after the migration is fully
+verified. Diego, can you write up a short deprecation timeline and share it by next
+Wednesday?
+
+Diego: Yeah, I can do that. I'll have the doc ready by Wednesday, June 24th.
+
+Sam: On the onboarding redesign — I finished the new wireframes last week. I think we're
+ready to move to high-fidelity mockups. I can have a first pass done by end of next week.
+
+Priya: Great, let's target that. Sam, can you also loop in Farah on messaging for the
+welcome screens before you finalize?
+
+Sam: Will do, I'll set up a review with Farah before I finalize the mockups.
+
+Farah: Works for me. Separately, marketing wants to launch a small campaign around the
+onboarding redesign once it ships — teaser content, a blog post, maybe a short video. I
+don't have a firm date yet since it depends on the eng timeline.
+
+Priya: Understood, let's not commit to a date yet. Farah, can you at least draft the
+campaign brief by July 1st so we have something to react to?
+
+Farah: Sure, July 1st works.
+
+Diego: One more thing — we still haven't decided if the redesign ships behind a feature
+flag or to 100% of users at once. That's a real open question, we should decide before
+high-fidelity mockups are locked.
+
+Priya: Good call, let's flag that as open and decide in next week's sync. For now, let's
+wrap — thanks everyone.
